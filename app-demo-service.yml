@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-balancer-demo
+  labels:
+    app: app-balancer-demo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: app-balancer-demo
+  template:
+    metadata:
+      labels:
+        app: app-balancer-demo
+    spec:
+      containers:
+-	Name: app-balancer-container
+        Image: nginx:1.25
+        Ports:
+-	containerPort: 80
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-balancer-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: app-demo
+  ports:
+-	port: 80
+    targetPort: 80
